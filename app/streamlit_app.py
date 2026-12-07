@@ -16,14 +16,14 @@ st.html(
 # ---------- pages ----------
 home_page = st.Page("pages/Home.py", title="Home", icon="🏠")
 campo_page = st.Page("pages/CampoProject.py", title="Farm", icon="🌾")
-co2_vehicle_contamination_page = st.Page("pages/CO2_contamination_vehicle.py", title="Vehicle contamination")
+EU_vehicle = st.Page("pages/EU_vehicle.py", title="EU vehicle")
 inflation_page = st.Page("pages/Inflation.py", title="Inflation", icon="📈")
 
 # --- nav ---
 nav = st.navigation(
     {
         "HOME": [home_page],
-        "Base de datos": [inflation_page, campo_page, co2_vehicle_contamination_page]
+        "Base de datos": [inflation_page, campo_page, EU_vehicle]
     }, 
     position="hidden" # Oculta el nativo. 
 )
