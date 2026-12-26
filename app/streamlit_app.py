@@ -35,7 +35,7 @@ st.markdown(
     <style>
         .fixed-header {
             position: fixed; 
-            top: 4rem;
+            top: 1rem;
             left: 3rem; 
             right: 3rem; 
             z-index: 999;

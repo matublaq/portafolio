@@ -4,6 +4,7 @@
 
 [client]
 showErrorDetails = "none"
+toolbarMode = "minimal"
 
 [runner]
 
