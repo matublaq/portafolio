@@ -18,60 +18,18 @@ home_page = st.Page("pages/Home.py", title="Home", icon="🏠")
 campo_page = st.Page("pages/CampoProject.py", title="Farm", icon="🌾")
 EU_vehicle = st.Page("pages/EU_vehicle.py", title="EU vehicle")
 inflation_page = st.Page("pages/StockMarket.py", title="StockMarket", icon="📈")
+matipage_page = st.Page("pages/MatiPage.py", title="Mati page")
 
 # --- nav ---
 nav = st.navigation(
     {
         "HOME": [home_page],
-        "Base de datos": [inflation_page, campo_page, EU_vehicle]
+        "Base de datos": [inflation_page, campo_page, EU_vehicle, matipage_page]
     }, 
     position="hidden" # Oculta el nativo. 
 )
 
 # ---------- Header fijo ----------
-# st.markdown(
-#     """
-#     <style>
-#         .fixed-header {
-#             position: fixed; 
-#             top: 4rem;
-#             left: 3rem; 
-#             right: 3rem; 
-#             z-index: 999;
-
-#             height: 3rem; 
-
-#             display: flex; 
-#             align-items: center; 
-#             justify-content: center;
-#             padding: 1rem; 
-
-#             background-color: rgba(107, 98, 54, 0.35); /* Tu color #6B6236 pero con opacidad del 35% */
-#             backdrop-filter: blur(0.20rem);             /* Desenfoque del fondo (equivalente a ~12px) */
-#             -webkit-backdrop-filter: blur(0.75rem);     /* Compatibilidad con Safari */    
-
-#             border: 0.0625rem solid rgba(255, 255, 255, 0.15); /* Borde sutil brillante de cristal (1px) */
-#             border-radius: 1rem; 
-#             box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.2);
-
-#             box-sizing: border-box;
-#         }
-
-#         .block-container {
-#             padding-top: 8rem;
-#         }
-
-#     </style>
-    
-#     <div class="fixed-header">
-#         <a href='Home' style='text-decoration: none;'>
-#             <h1 style='text-align: center; font-size: 20px; color: #C0A520;'>Data News</h1>
-#         </a>
-#         <h2 style='font-size: 15px;'>Data science applied to news</h2>
-#     </div>
-#     """,
-#     unsafe_allow_html=True
-# )
 st.markdown(
     """
     <style>
@@ -132,7 +90,7 @@ st.markdown(
     </style>
     
     <div class="fixed-header">
-        <a href="#" class="header-link">
+        <a href="/" target='_self' class="header-link">
             <span class="main-title">Data News</span>
             <span class="sub-title">Data science applied to news</span>
         </a>
