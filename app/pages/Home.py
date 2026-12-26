@@ -97,7 +97,7 @@ def build_project_card(image, link, title):
     """).strip()
 
 projects_data = [
-    {"image": "/app/static/CO2_vehicle_contamination.png", "link": "CO2_contamination_vehicle", "title": "Vehicle contamination"},
+    {"image": "/app/static/CO2_vehicle_contamination.png", "link": "EU_vehicle", "title": "EU vehicle"},
     {"image": "/app/static/campo_project.jpeg", "link": "CampoProject", "title": "Campo"},
     {"image": "/app/static/stockmarket.jpeg", "link": "StockMarket", "title": "Stock market"},
 ]

@@ -17,7 +17,7 @@ st.html(
 home_page = st.Page("pages/Home.py", title="Home", icon="🏠")
 campo_page = st.Page("pages/CampoProject.py", title="Farm", icon="🌾")
 EU_vehicle = st.Page("pages/EU_vehicle.py", title="EU vehicle")
-inflation_page = st.Page("pages/Inflation.py", title="Inflation", icon="📈")
+inflation_page = st.Page("pages/StockMarket.py", title="StockMarket", icon="📈")
 
 # --- nav ---
 nav = st.navigation(
