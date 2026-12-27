@@ -5,7 +5,7 @@ from utils import *
 st.set_page_config(
     page_title="Matublaq",
     layout="wide",
-    initial_sidebar_state="auto"
+    initial_sidebar_state="collapsed"
 )
 
 st.html(
