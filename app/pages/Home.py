@@ -35,7 +35,7 @@ st.html(
 
         /* Ocultar padding superior excesivo de Streamlit */
         .block-container {
-            padding-top: 3rem !important;
+            padding-top: 4rem !important;
             padding-bottom: 3rem !important;
             max-width: 1200px;
         }
