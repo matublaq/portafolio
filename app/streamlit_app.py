@@ -166,9 +166,7 @@ st.markdown(
             <span class="sub-title">Data science applied to news</span>
         </a>
         <nav class="header-nav">
-            <a href="EU_vehicle" target="_self">EU Vehicle</a>
-            <a href="CampoProject" target="_self">Farm</a>
-            <a href="StockMarket" target="_self">Stock Market</a>
+            <a href="Database" target="_blank">Database</a>
         </nav>
     </div>
     """,

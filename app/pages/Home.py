@@ -3,8 +3,9 @@ from utils import *
 
 # ---------- Settings ----------
 st.set_page_config(
-    page_title="Matublaq",
     layout="wide",
+    page_title="Matublaq",
+    page_icon=":house:", 
     initial_sidebar_state="collapsed"
 )
 
@@ -208,13 +209,7 @@ st.html(
             justify-content: space-between;
         }
 
-        .project-card-arrow {
-            color: var(--gold-bright);
-            font-size: 1.1rem;
-            transition: transform 0.25s ease;
-        }
-
-        .project-card:hover .project-card-arrow {
+        .project-card:hover {
             transform: translateX(4px);
         }
 
@@ -301,7 +296,6 @@ def build_project_card(image, link, title):
                 <div class="project-card-overlay">
                     <div class="project-card-title">
                         <span>{title}</span>
-                        <span class="project-card-arrow">&rarr;</span>
                     </div>
                 </div>
             </div>
@@ -309,9 +303,9 @@ def build_project_card(image, link, title):
     """).strip()
 
 projects_data = [
-    {"image": "/app/static/CO2_vehicle_contamination.png", "link": "EU_vehicle", "title": "EU vehicle"},
-    {"image": "/app/static/campo_project.jpeg", "link": "CampoProject", "title": "Campo"},
-    {"image": "/app/static/stockmarket.jpeg", "link": "StockMarket", "title": "Stock market"},
+    {"image": "/app/static/CO2_vehicle_contamination.png", "link": "/EU_vehicle", "title": "EU vehicle"},
+    {"image": "/app/static/campo_project.jpeg", "link": "/CampoProject", "title": "Campo"},
+    {"image": "/app/static/stockmarket.jpeg", "link": "/StockMarket", "title": "Stock market"},
 ]
 
 cards_html = "".join(build_project_card(**p) for p in projects_data)
