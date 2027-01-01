@@ -154,7 +154,7 @@ st.html(
 
         .project-card {
             width: 100%;
-            height: 230px;
+            height: 250px; /* Ligeramente más alta para dar aire a la imagen y al texto */
             border: 1px solid rgba(150, 133, 50, 0.35);
             border-radius: 16px;
             overflow: hidden;
@@ -186,10 +186,11 @@ st.html(
         .project-card-overlay {
             position: absolute;
             inset: 0;
+            /* Degradado un poco más alto para garantizar contraste de la descripción */
             background: linear-gradient(
                 to top,
-                rgba(24, 23, 18, 0.92) 0%,
-                rgba(24, 23, 18, 0.35) 45%,
+                rgba(24, 23, 18, 0.96) 0%,
+                rgba(24, 23, 18, 0.72) 42%,
                 rgba(24, 23, 18, 0.0) 100%
             );
             display: flex;
@@ -207,6 +208,19 @@ st.html(
             display: flex;
             align-items: center;
             justify-content: space-between;
+        }
+
+        .project-card-desc {
+            color: var(--text-muted); /* #BFB99F */
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            line-height: 1.4;
+            margin-top: 6px;
+            /* Limita la descripción a 2 líneas con puntos suspensivos si es muy larga */
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
         }
 
         .project-card:hover {
@@ -239,7 +253,16 @@ st.html(
             .palette-grid {
                 grid-template-columns: repeat(3, 1fr);
             }
-        }
+            .project-card {
+                height: 220px;
+            }
+            .project-card-overlay {
+                padding: 15px 16px;
+            }
+            .project-card-desc {
+                font-size: 0.82rem;
+            }
+                }
     </style>
     """
 )
@@ -288,24 +311,40 @@ st.divider()
 # --- Projects ---
 st.markdown('<div class="section-label">Explore Projects</div>', unsafe_allow_html=True)
 
-def build_project_card(image, link, title):
+def build_project_card(image, link, title, description):
     return textwrap.dedent(f"""\
-        <a href="{link}" target="_blank" class="project-card-link">
+        <a href="{link}" target="_self" class="project-card-link">
             <div class="project-card">
                 <img src="{image}" alt="{title}">
                 <div class="project-card-overlay">
                     <div class="project-card-title">
                         <span>{title}</span>
                     </div>
+                    <div class="project-card-desc">{description}</div>
                 </div>
             </div>
         </a>
     """).strip()
 
 projects_data = [
-    {"image": "/app/static/CO2_vehicle_contamination.png", "link": "/EU_vehicle", "title": "EU vehicle"},
-    {"image": "/app/static/campo_project.jpeg", "link": "/CampoProject", "title": "Campo"},
-    {"image": "/app/static/stockmarket.jpeg", "link": "/StockMarket", "title": "Stock market"},
+    {
+        "image": "/app/static/CO2_vehicle_contamination.png",
+        "link": "EU_vehicle",
+        "title": "EU vehicle",
+        "description": "Analysis of European vehicle registrations, fuel types, and CO2 emissions across member states."
+    },
+    {
+        "image": "/app/static/campo_project.jpeg",
+        "link": "CampoProject",
+        "title": "Campo",
+        "description": "Satellite monitoring and agricultural data analysis of a 3,000-hectare field in Buenos Aires."
+    },
+    {
+        "image": "/app/static/stockmarket.jpeg",
+        "link": "StockMarket",
+        "title": "Stock market",
+        "description": "Financial market trends, inflation tracking, and historical performance indicators."
+    },
 ]
 
 cards_html = "".join(build_project_card(**p) for p in projects_data)
